@@ -1,0 +1,129 @@
+run:
+  timeout: 5m
+  tests: true
+
+output:
+  formats:
+    - format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true
+
+linters-settings:
+  exhaustive:
+    default-signifies-exhaustive: true
+
+  govet:
+    enable:
+      - shadow
+
+  gocyclo:
+    min-complexity: 15
+
+  dupl:
+    threshold: 100
+
+  funlen:
+    lines: 120
+    statements: 60
+
+  lll:
+    line-length: 140
+
+  misspell:
+    locale: UK
+
+  goconst:
+    min-len: 2
+    min-occurrences: 3
+
+  goimports:
+    local-prefixes: github.com/iamkanishka/currencycloud-client-go
+
+  revive:
+    severity: warning
+    rules:
+      - name: exported
+      - name: package-comments
+      - name: var-naming
+      - name: indent-error-flow
+      - name: if-return
+      - name: early-return
+      - name: error-return
+      - name: error-strings
+      - name: receiver-naming
+
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  staticcheck:
+    checks: ["all"]
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - typecheck
+    - unused
+    - revive
+    - gofmt
+    - goimports
+    - misspell
+    - gocritic
+    - goconst
+    - gocyclo
+    - dupl
+    - funlen
+    - lll
+    - copyloopvar
+    - bodyclose
+    - asciicheck
+    - bidichk
+    - contextcheck
+    - durationcheck
+    - errorlint
+    - exhaustive
+    - makezero
+    - nilerr
+    - noctx
+    - prealloc
+    - predeclared
+    - reassign
+    - rowserrcheck
+    - sqlclosecheck
+    - unconvert
+    - unparam
+    - wastedassign
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: true
+
+  exclude-dirs:
+    - vendor
+    - tmp
+    - bin
+    - dist
+
+  exclude-files:
+    - ".*\\.gen\\.go"
+
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - funlen
+        - dupl
+        - gocyclo
+
+    - path: internal/
+      linters:
+        - revive
+
+severity:
+  default-severity: warning
